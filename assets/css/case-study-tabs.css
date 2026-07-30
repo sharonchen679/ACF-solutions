@@ -1029,7 +1029,6 @@ img.asol__tab-logo {
 		left: 50%;
 		top: 58%;
 		width: 140%;
-		max-width: none;
 		height: auto;
 		transform: translate(-50%, -50%);
 		pointer-events: none;
