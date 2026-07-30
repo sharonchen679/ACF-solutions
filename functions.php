@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ACF_SOLUTIONS_VERSION', '0.1.0' );
+define( 'ACF_SOLUTIONS_VERSION', '0.2.0' );
 
 /**
  * Theme supports.
@@ -35,6 +35,13 @@ function acf_solutions_enqueue_assets() {
 		'acf-solutions-main',
 		get_template_directory_uri() . '/assets/css/main.css',
 		array( 'acf-solutions-fonts' ),
+		ACF_SOLUTIONS_VERSION
+	);
+
+	wp_enqueue_style(
+		'acf-solutions-case-study-tabs',
+		get_template_directory_uri() . '/assets/css/case-study-tabs.css',
+		array( 'acf-solutions-main' ),
 		ACF_SOLUTIONS_VERSION
 	);
 }

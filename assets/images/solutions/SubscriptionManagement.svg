@@ -1,0 +1,27 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="7.5" cy="18" r="3.75" fill="#2ECCAB"/>
+  <path
+    d="M10.2 12.3C12.3 9.2 15.9 7.3 20.1 7.3C24.3 7.3 27.9 9.2 30 12.3"
+    stroke="white"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M10.2 23.7C12.3 26.8 15.9 28.7 20.1 28.7C24.6 28.7 28.4 26.3 30.4 22.6"
+    stroke="white"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <g transform="rotate(7 30.6 18.7)">
+    <path
+      d="M30.6 18.7L27.3 21.2M30.6 18.7L34.3 20.1"
+      stroke="white"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+  </g>
+</svg>

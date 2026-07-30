@@ -11,7 +11,8 @@ Custom WordPress theme for the **HP Case Study Tabs** section (Figma → ACF Gut
 
 1. Place this theme in `wp-content/themes/ACF-solutions`.
 2. Activate **ACF-solutions** under **Appearance → Themes**.
-3. Create/edit the homepage, insert the Case Study Tabs block (coming in a later commit), and set it as the static front page under **Settings → Reading**.
+3. Set a static front page under **Settings → Reading** (the homepage currently renders the static case-study section for the desktop pixel pass).
+4. The ACF Gutenberg block will replace the static template in a later commit.
 
 ## Breakpoints
 

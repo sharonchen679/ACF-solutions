@@ -10,10 +10,8 @@ get_header();
 
 <main id="primary" class="site-main site-main--front">
 	<?php
-	while ( have_posts() ) {
-		the_post();
-		the_content();
-	}
+	// Step 2: static desktop markup. Later replaced by the ACF Gutenberg block.
+	get_template_part( 'template-parts/case-study-tabs' );
 	?>
 </main>
 

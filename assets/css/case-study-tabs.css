@@ -1,0 +1,505 @@
+/**
+ * HP Case Study Tabs — desktop (1920) from Figma.
+ * Mobile / 1560 overrides come in later steps.
+ */
+
+.asol {
+	--asol-bg: #07102f;
+	--asol-teal: #68f2d7;
+	--asol-teal-10: rgba(103, 242, 215, 0.1);
+	--asol-teal-15: rgba(103, 242, 215, 0.15);
+	--asol-teal-20: rgba(103, 242, 215, 0.2);
+	--asol-teal-40: rgba(103, 242, 215, 0.4);
+	--asol-white: #ffffff;
+	--asol-white-50: rgba(255, 255, 255, 0.5);
+	--asol-border-tab: rgba(8, 18, 51, 0.5);
+	--asol-content: 1600px;
+
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 80px 160px;
+	gap: 80px;
+	background: var(--asol-bg);
+	font-family: "DM Sans", system-ui, sans-serif;
+	color: var(--asol-white);
+	overflow: hidden;
+}
+
+.asol__glow {
+	position: absolute;
+	left: 415px;
+	bottom: 344px;
+	width: 432px;
+	height: 432px;
+	border-radius: 50%;
+	background: var(--asol-teal-40);
+	filter: blur(175px);
+	pointer-events: none;
+	z-index: 0;
+}
+
+.asol__inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	max-width: var(--asol-content);
+	gap: 80px;
+}
+
+/* ——— Headline ——— */
+.asol__headline {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 23px;
+	margin: 0;
+	width: 555px;
+	max-width: 100%;
+	font-style: normal;
+	color: var(--asol-white);
+}
+
+.asol__headline-light {
+	font-weight: 300;
+	font-size: 50px;
+	line-height: 60px;
+	letter-spacing: -1px;
+}
+
+.asol__headline-bold-wrap {
+	position: relative;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.asol__headline-bold {
+	font-weight: 700;
+	font-size: 50px;
+	line-height: 60px;
+	letter-spacing: -2px;
+}
+
+.asol__headline-underline {
+	position: absolute;
+	left: 50%;
+	top: calc(100% - 8px);
+	width: 235px;
+	height: auto;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+/* ——— Body: tabs + card ——— */
+.asol__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 30px;
+	width: 100%;
+	max-width: var(--asol-content);
+}
+
+/* ——— Tabs ——— */
+.asol__tabs {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 0;
+	width: 100%;
+	height: 87px;
+	padding: 0;
+	border: 2px solid var(--asol-border-tab);
+	border-radius: 20px;
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	overflow: hidden;
+}
+
+.asol__tab {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	flex: 1 1 0;
+	width: 320px;
+	max-width: 320px;
+	height: 87px;
+	margin: 0;
+	padding: 0 16px;
+	border: none;
+	border-radius: 0;
+	background: var(--asol-teal-10);
+	opacity: 0.6;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	transition: background 0.25s ease, opacity 0.25s ease;
+}
+
+.asol__tab-logo {
+	display: block;
+	max-width: 70%;
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: lowercase;
+	color: var(--asol-white);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.asol__tab.is-active {
+	flex-grow: 1;
+	background: var(--asol-teal-15);
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.asol__tab:hover {
+		background: var(--asol-teal-15);
+		opacity: 1;
+	}
+}
+
+/* ——— Card ——— */
+.asol__panels {
+	width: 100%;
+}
+
+.asol__panel[hidden] {
+	display: none !important;
+}
+
+.asol__card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 20.72px;
+	width: 100%;
+	padding: 60px;
+	background: var(--asol-teal-10);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border-radius: 20px 20px 20px 80px;
+}
+
+/* ——— Quote column ——— */
+.asol__quote-col {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: flex-start;
+	flex: 1 1 auto;
+	align-self: stretch;
+	min-width: 0;
+	max-width: 759px;
+	padding: 0 55px 0 0;
+	gap: 10px;
+}
+
+.asol__quote-top {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+	width: 100%;
+	max-width: 704px;
+}
+
+.asol__quote-mark {
+	display: block;
+	width: 94.17px;
+	height: auto;
+}
+
+.asol__quote {
+	margin: 0;
+	padding: 0;
+	border: none;
+	width: 100%;
+	max-width: 704px;
+	font-weight: 400;
+	font-size: 30px;
+	line-height: 42px;
+	color: var(--asol-white);
+	font-style: normal;
+}
+
+.asol__author {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 20px;
+	width: 100%;
+	max-width: 485px;
+	margin-top: auto;
+}
+
+.asol__author-logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 195px;
+	height: 56px;
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: lowercase;
+	color: var(--asol-white);
+}
+
+.asol__author-text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	width: 270px;
+}
+
+.asol__author-name {
+	margin: 0;
+	font-family: Caveat, cursive;
+	font-weight: 700;
+	font-size: 25px;
+	line-height: 27px;
+	color: var(--asol-white);
+}
+
+.asol__author-title {
+	margin: 0;
+	font-weight: 400;
+	font-size: 18px;
+	line-height: 24px;
+	color: var(--asol-white);
+}
+
+/* Mobile CTA — hidden on desktop */
+.asol__cta {
+	display: none;
+}
+
+/* ——— Data: metrics + video ——— */
+.asol__data {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 20px;
+	flex: 0 0 auto;
+	align-self: stretch;
+	width: 721px;
+	max-width: 100%;
+}
+
+.asol__metrics {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 56px;
+	width: 457px;
+	align-self: stretch;
+}
+
+.asol__feature-cards {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 28px;
+	width: 100%;
+}
+
+.asol__feature {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	gap: 50px;
+	width: 100%;
+	padding: 20px 40px;
+	background: var(--asol-teal-10);
+	border-radius: 10px;
+}
+
+.asol__feature-label-wrap {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 7px;
+}
+
+.asol__feature-label {
+	margin: 0;
+	font-weight: 300;
+	font-size: 16px;
+	line-height: 22px;
+	color: var(--asol-white);
+}
+
+.asol__feature-line {
+	display: block;
+	width: 34px;
+	height: 0;
+	border-top: 1px solid var(--asol-teal);
+}
+
+.asol__icons {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+	align-items: flex-start;
+	gap: 7px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.asol__icon-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 13px;
+	min-width: 63px;
+}
+
+.asol__icon-item img {
+	display: block;
+	width: auto;
+	height: 33.5px;
+	object-fit: contain;
+}
+
+.asol__crm-logo {
+	width: auto;
+	max-width: 77px;
+	height: 33.5px;
+	object-fit: contain;
+}
+
+.asol__icon-item span {
+	font-weight: 400;
+	font-size: 13px;
+	line-height: 16px;
+	text-align: center;
+	color: var(--asol-white-50);
+}
+
+/* Desktop stats row */
+.asol__stats {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 56px;
+	width: 100%;
+}
+
+.asol__stat {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 21px;
+	width: 134px;
+	padding: 0 0 0 22px;
+	border-left: 1px solid var(--asol-white-50);
+}
+
+.asol__stat-value {
+	margin: 0;
+	font-weight: 600;
+	font-size: 30px;
+	line-height: 34px;
+	color: var(--asol-teal);
+}
+
+.asol__stat-label {
+	margin: 0;
+	font-weight: 400;
+	font-size: 13px;
+	line-height: 16px;
+	color: var(--asol-white);
+}
+
+/* Mobile tiles — reserved, hidden on desktop */
+.asol__tiles {
+	display: none;
+}
+
+/* ——— Video ——— */
+.asol__video {
+	flex: 0 0 246px;
+	width: 246px;
+	align-self: stretch;
+}
+
+.asol__video-media {
+	position: relative;
+	width: 246px;
+	height: 401.57px;
+	border-radius: 11.2676px;
+	overflow: hidden;
+}
+
+.asol__video-poster {
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(180deg, rgba(7, 16, 47, 0.15) 0%, rgba(7, 16, 47, 0.55) 100%),
+		linear-gradient(135deg, #1a3a5c 0%, #0d2744 50%, #123048 100%);
+}
+
+.asol__video-badge,
+.asol__video-name {
+	position: absolute;
+	left: 50%;
+	z-index: 2;
+	transform: translateX(-50%);
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	background: rgba(7, 16, 47, 0.65);
+	color: var(--asol-white);
+}
+
+.asol__video-badge {
+	top: 10px;
+}
+
+.asol__video-name {
+	bottom: 10px;
+	background: rgba(104, 242, 215, 0.85);
+	color: #07102f;
+}
+
+.asol__video-play {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+}
+
+.asol__video-play img {
+	width: 56px;
+	height: 56px;
+}
