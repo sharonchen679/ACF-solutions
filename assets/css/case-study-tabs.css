@@ -28,7 +28,7 @@
 	background: var(--asol-bg);
 	font-family: "DM Sans", system-ui, sans-serif;
 	color: var(--asol-white);
-	overflow: hidden;
+	overflow: visible;
 }
 
 .asol__glow {
@@ -52,6 +52,7 @@
 	align-items: center;
 	width: 100%;
 	max-width: var(--asol-content);
+	overflow: visible;
 	gap: 80px;
 }
 
@@ -93,7 +94,7 @@
 .asol__headline-underline {
 	position: absolute;
 	left: 50%;
-	bottom: -6px;
+	bottom: -14px;
 	width: 235px;
 	max-width: 120%;
 	height: auto;
@@ -103,16 +104,20 @@
 
 /* ——— Body: tabs + card ——— */
 .asol__body {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
 	gap: 30px;
 	width: 100%;
 	max-width: var(--asol-content);
+	overflow: visible;
 }
 
 /* ——— Tabs ——— */
 .asol__tabs {
+	position: relative;
+	z-index: 5;
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: row;
@@ -121,14 +126,16 @@
 	width: 100%;
 	min-height: 87px;
 	padding: 0;
-	border: 2px solid var(--asol-border-tab);
+	border: none;
 	border-radius: 20px;
-	backdrop-filter: blur(20px);
-	-webkit-backdrop-filter: blur(20px);
-	overflow: hidden;
+	background: var(--asol-teal-10);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	overflow: visible;
 }
 
 .asol__tab {
+	position: relative;
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
@@ -146,10 +153,29 @@
 	cursor: pointer;
 	font: inherit;
 	color: inherit;
-	transition: background 0.25s ease, opacity 0.25s ease;
+	overflow: visible;
+	z-index: 1;
+	transition: background 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.asol__tab-spotlight {
+	position: absolute;
+	left: 50%;
+	top: 40%;
+	width: 140%;
+	max-width: none;
+	height: auto;
+	aspect-ratio: 1132 / 914;
+	transform: translate(-50%, -50%);
+	opacity: 0;
+	pointer-events: none;
+	z-index: 4;
+	transition: opacity 0.3s ease-in-out;
 }
 
 .asol__tab-logo {
+	position: relative;
+	z-index: 5;
 	display: block;
 	max-width: 85%;
 	font-size: clamp(14px, 1.15vw, 22px);
@@ -160,22 +186,59 @@
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
+	opacity: 0.85;
+	transition: opacity 0.3s ease;
+}
+
+.asol__tab-line {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	z-index: 6;
+	width: 100%;
+	height: 2px;
+	opacity: 0;
+	background: radial-gradient(ellipse farthest-side at center, #68f2d7 0, #0d3047 100%);
+	pointer-events: none;
+	transition: opacity 0.3s ease;
 }
 
 .asol__tab.is-active {
+	z-index: 8;
 	background: var(--asol-teal-15);
+	opacity: 1;
+}
+
+.asol__tab.is-active .asol__tab-spotlight,
+.asol__tab.is-active .asol__tab-line {
+	opacity: 1;
+}
+
+.asol__tab.is-active .asol__tab-logo {
 	opacity: 1;
 }
 
 @media (hover: hover) {
 	.asol__tab:hover {
+		z-index: 10;
 		background: var(--asol-teal-15);
+		opacity: 1;
+	}
+
+	.asol__tab:hover .asol__tab-spotlight,
+	.asol__tab:hover .asol__tab-line {
+		opacity: 1;
+	}
+
+	.asol__tab:hover .asol__tab-logo {
 		opacity: 1;
 	}
 }
 
 /* ——— Card ——— */
 .asol__panels {
+	position: relative;
+	z-index: 1;
 	width: 100%;
 	min-width: 0;
 }
@@ -200,19 +263,19 @@
 }
 
 /*
- * Figma desktop: quote ~759 (grow) + data ~721.
- * Use matching flex factors so quote stays ~51% and is never crushed by a fixed data width.
+ * Desktop: lock data/metrics to Figma widths so Solutions/CRM don’t shrink.
+ * Quote takes remaining space (capped).
  */
 .asol__quote-col {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: flex-start;
-	flex: 759 1 0;
+	flex: 1 1 0;
 	align-self: stretch;
-	min-width: 0;
-	max-width: 759px;
-	padding: 0 clamp(16px, 2.865vw, 55px) 0 0;
+	min-width: 380px;
+	max-width: 680px;
+	padding: 0 40px 0 0;
 	gap: 10px;
 }
 
@@ -310,32 +373,46 @@
 	display: flex;
 	flex-direction: row;
 	align-items: stretch;
-	gap: clamp(12px, 1.05vw, 20px);
-	flex: 721 1 0;
+	gap: 20px;
+	flex: 1 1 0;
 	align-self: stretch;
 	width: auto;
-	max-width: 721px;
+	max-width: none;
 	min-width: 0;
 }
 
 .asol__metrics {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: flex-start;
-	gap: clamp(28px, 2.9vw, 56px);
-	flex: 1 1 auto;
+	gap: 56px;
+	flex: 1 1 260px;
 	width: auto;
-	max-width: 457px;
-	min-width: 0;
+	max-width: none;
+	min-width: 220px;
 	align-self: stretch;
+	isolation: isolate;
+}
+
+/* Mobile-only glow behind solutions + stats tiles */
+.asol__metrics-spotlight {
+	display: none;
+}
+
+.asol__feature-cards,
+.asol__stats,
+.asol__tiles {
+	position: relative;
+	z-index: 1;
 }
 
 .asol__feature-cards {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	gap: clamp(16px, 1.45vw, 28px);
+	gap: 28px;
 	width: 100%;
 }
 
@@ -344,9 +421,9 @@
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: center;
-	gap: clamp(16px, 2.6vw, 50px);
+	gap: 50px;
 	width: 100%;
-	padding: clamp(14px, 1.05vw, 20px) clamp(16px, 2.1vw, 40px);
+	padding: 20px 40px;
 	background: var(--asol-teal-10);
 	border-radius: 10px;
 }
@@ -437,7 +514,7 @@
 	flex: 1 1 0;
 	width: auto;
 	min-width: 0;
-	max-width: 134px;
+	max-width: 150px;
 	padding: 0 0 0 clamp(12px, 1.15vw, 22px);
 	border-left: 1px solid var(--asol-white-50);
 }
@@ -456,6 +533,9 @@
 	font-size: 13px;
 	line-height: 16px;
 	color: var(--asol-white);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	hyphens: auto;
 }
 
 /* Mobile tiles — hidden on desktop / laptop */
@@ -565,7 +645,7 @@
 
 	.asol__headline-underline {
 		width: 190px;
-		bottom: -4px;
+		bottom: -14px;
 	}
 
 	.asol__body {
@@ -582,18 +662,30 @@
 	}
 
 	.asol__quote-col {
-		max-width: none;
-		flex: 1.15 1 0;
+		flex: 1 1 0;
+		min-width: 340px;
+		max-width: 520px;
+		padding-right: 24px;
 	}
 
 	.asol__data {
-		max-width: none;
 		flex: 1 1 0;
+		width: auto;
+		max-width: none;
+		min-width: 0;
 	}
 
 	.asol__metrics {
+		flex: 1 1 220px;
+		width: auto;
 		max-width: none;
+		min-width: 180px;
 		gap: 36px;
+	}
+
+	.asol__feature {
+		padding: 16px 20px;
+		gap: 20px;
 	}
 
 	.asol__author-name {
@@ -630,7 +722,8 @@
 		--asol-quote-lh: 22px;
 		--asol-video-w: 290px;
 		padding: 40px 0;
-		overflow: visible;
+		overflow-x: clip;
+		overflow-y: visible;
 	}
 
 	.asol__glow {
@@ -646,7 +739,9 @@
 
 	.asol__inner {
 		gap: 40px;
+		width: 100%;
 		max-width: 360px;
+		overflow: visible;
 	}
 
 	.asol__headline {
@@ -678,26 +773,31 @@
 	.asol__body {
 		gap: 40px;
 		align-items: center;
+		width: 100%;
+		max-width: 360px;
+		overflow: visible;
 	}
 
 	.asol__tabs {
 		justify-content: flex-start;
 		align-items: center;
+		z-index: 5;
 		width: 100%;
 		max-width: 360px;
 		min-height: 87px;
-		height: 87px;
-		padding: 0 20px;
+		height: auto;
+		margin: 0;
+		padding: 28px 0;
 		gap: 10px;
 		border: none;
 		border-radius: 0;
-		background: var(--asol-teal-10);
+		background: transparent;
 		backdrop-filter: none;
 		-webkit-backdrop-filter: none;
 		overflow-x: auto;
 		overflow-y: hidden;
 		scroll-snap-type: x mandatory;
-		scroll-padding-inline: 35px;
+		scroll-padding-inline: calc((100% - 290px) / 2);
 		-webkit-overflow-scrolling: touch;
 		scrollbar-width: none;
 	}
@@ -712,11 +812,26 @@
 		max-width: 290px;
 		min-height: 87px;
 		height: 87px;
+		margin-right: 8px;
 		padding: 0 24px;
-		background: transparent;
+		background: rgba(103, 242, 215, 0.1);
 		opacity: 0.6;
 		scroll-snap-align: center;
 		scroll-snap-stop: always;
+		overflow: visible;
+	}
+
+	.asol__tab:first-child {
+		margin-left: calc((100% - 290px) / 2);
+	}
+
+	.asol__tab:last-child {
+		margin-right: calc((100% - 290px) / 2);
+	}
+
+	.asol__tab .asol__tab-spotlight {
+		top: 40%;
+		width: 130%;
 	}
 
 	.asol__tab-logo {
@@ -724,18 +839,31 @@
 	}
 
 	.asol__tab.is-active {
+		z-index: 8;
 		background: var(--asol-teal-15);
+		opacity: 1;
+	}
+
+	.asol__tab.is-active .asol__tab-spotlight,
+	.asol__tab.is-active .asol__tab-line {
 		opacity: 1;
 	}
 
 	@media (hover: hover) {
 		.asol__tab:hover {
+			z-index: 10;
 			background: var(--asol-teal-15);
+			opacity: 1;
+		}
+
+		.asol__tab:hover .asol__tab-spotlight,
+		.asol__tab:hover .asol__tab-line {
 			opacity: 1;
 		}
 	}
 
 	.asol__panels {
+		z-index: 1;
 		width: 100%;
 		max-width: 290px;
 	}
@@ -744,6 +872,8 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 10px;
+		width: 100%;
+		max-width: 290px;
 		padding: 0;
 		background: transparent;
 		backdrop-filter: none;
@@ -757,6 +887,7 @@
 		align-items: center;
 		width: 100%;
 		max-width: 290px;
+		min-width: 0;
 		padding: 20px 10px;
 		gap: 20px;
 		background: var(--asol-teal-20);
@@ -843,6 +974,7 @@
 		gap: 10px;
 		width: 100%;
 		max-width: 290px;
+		min-width: 0;
 	}
 
 	.asol__video {
@@ -850,19 +982,46 @@
 		flex: 0 0 auto;
 		width: 100%;
 		max-width: 290px;
+		min-width: 0;
 	}
 
 	.asol__video-media {
-		aspect-ratio: 290 / 519;
-		border-radius: 13.2829px;
+		aspect-ratio: 290 / 178;
+		border-radius: 10px;
+	}
+
+	.asol__video-badge,
+	.asol__video-name {
+		display: none;
+	}
+
+	.asol__video-play img {
+		width: 74px;
+		height: 74px;
 	}
 
 	.asol__metrics {
 		order: 2;
 		flex: 0 0 auto;
 		width: 100%;
-		max-width: none;
+		max-width: 290px;
+		min-width: 0;
 		gap: 10px;
+		overflow: visible;
+	}
+
+	.asol__metrics-spotlight {
+		display: block;
+		position: absolute;
+		left: 50%;
+		top: 58%;
+		width: 140%;
+		max-width: none;
+		height: auto;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+		z-index: 0;
+		opacity: 0.9;
 	}
 
 	.asol__feature--crm,
@@ -872,13 +1031,18 @@
 
 	.asol__feature-cards {
 		gap: 0;
+		width: 100%;
+		max-width: 290px;
 	}
 
 	.asol__feature--solutions {
+		box-sizing: border-box;
 		flex-direction: column;
 		justify-content: space-between;
 		align-items: center;
 		gap: 20px;
+		width: 100%;
+		max-width: 290px;
 		padding: 20px 5px;
 		background: var(--asol-teal-20);
 		border-radius: 10px;
@@ -923,6 +1087,7 @@
 		align-content: flex-start;
 		gap: 10px;
 		width: 100%;
+		max-width: 290px;
 	}
 
 	.asol__tile {
@@ -932,25 +1097,43 @@
 		justify-content: space-between;
 		align-items: flex-start;
 		width: calc((100% - 10px) / 2);
+		max-width: 140px;
 		min-height: 140px;
 		padding: 20px 15px;
-		gap: 20px;
+		gap: 12px;
 		background: var(--asol-teal-20);
 		border-radius: 10px;
 	}
 
 	.asol__tile .asol__crm-logo {
+		order: 1;
+		align-self: flex-start;
 		max-width: 97px;
 		height: auto;
 		max-height: 42px;
+		margin: 0;
 	}
 
-	.asol__tile-title {
+	.asol__tile-name {
+		order: 2;
 		margin: 0;
 		font-weight: 700;
 		font-size: 14px;
 		line-height: 18px;
 		color: var(--asol-white);
+	}
+
+	.asol__tile-label {
+		order: 3;
+		margin: 0;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 18px;
+		color: var(--asol-white);
+	}
+
+	.asol__tile-title {
+		display: none;
 	}
 
 	.asol__tile .asol__stat-value {
@@ -964,5 +1147,7 @@
 		font-weight: 300;
 		font-size: 14px;
 		line-height: 18px;
+		overflow-wrap: anywhere;
+		word-break: break-word;
 	}
 }

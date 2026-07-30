@@ -48,7 +48,15 @@ $tabs = array( 'Zapier', 'Intuit', 'Socure', 'Tipalti', 'Redis' );
 						data-asol-tab
 						data-index="<?php echo esc_attr( (string) $index ); ?>"
 					>
+						<img
+							class="asol__tab-spotlight"
+							src="<?php echo esc_url( $img . '/light-teal.svg' ); ?>"
+							alt=""
+							decoding="async"
+							aria-hidden="true"
+						/>
 						<span class="asol__tab-logo"><?php echo esc_html( $label ); ?></span>
+						<span class="asol__tab-line" aria-hidden="true"></span>
 					</button>
 				<?php endforeach; ?>
 			</div>
@@ -105,6 +113,14 @@ $tabs = array( 'Zapier', 'Intuit', 'Socure', 'Tipalti', 'Redis' );
 
 						<div class="asol__data">
 							<div class="asol__metrics">
+								<img
+									class="asol__metrics-spotlight"
+									src="<?php echo esc_url( $img . '/light-teal.svg' ); ?>"
+									alt=""
+									decoding="async"
+									aria-hidden="true"
+								/>
+
 								<div class="asol__feature-cards">
 									<div class="asol__feature asol__feature--solutions">
 										<div class="asol__feature-label-wrap">
@@ -166,7 +182,8 @@ $tabs = array( 'Zapier', 'Intuit', 'Socure', 'Tipalti', 'Redis' );
 											src="<?php echo esc_url( $img . '/crm/Salesforce.svg' ); ?>"
 											alt=""
 										/>
-										<p class="asol__tile-title">Salesforce CRM used</p>
+										<p class="asol__tile-name">Salesforce</p>
+										<p class="asol__tile-label"><?php esc_html_e( 'CRM used', 'acf-solutions' ); ?></p>
 									</div>
 									<div class="asol__tile">
 										<p class="asol__stat-value">100%</p>
