@@ -753,6 +753,7 @@ img.asol__tab-logo {
 		width: 100%;
 		max-width: 360px;
 		overflow: visible;
+		overflow-x: clip;
 	}
 
 	.asol__headline {
@@ -787,6 +788,7 @@ img.asol__tab-logo {
 		width: 100%;
 		max-width: 360px;
 		overflow: visible;
+		overflow-x: clip;
 	}
 
 	.asol__tabs {
@@ -798,7 +800,7 @@ img.asol__tab-logo {
 		min-height: 87px;
 		height: auto;
 		margin: 0;
-		padding: 28px 0;
+		padding: 28px 16px;
 		gap: 10px;
 		border: none;
 		border-radius: 0;
@@ -808,7 +810,7 @@ img.asol__tab-logo {
 		overflow-x: auto;
 		overflow-y: hidden;
 		scroll-snap-type: x mandatory;
-		scroll-padding-inline: calc((100% - 290px) / 2);
+		scroll-padding-inline: 16px;
 		-webkit-overflow-scrolling: touch;
 		scrollbar-width: none;
 	}
@@ -832,13 +834,8 @@ img.asol__tab-logo {
 		overflow: visible;
 	}
 
-	.asol__tab:first-child {
-		margin-left: calc((100% - 290px) / 2);
-	}
-
-	.asol__tab:last-child {
-		margin-right: calc((100% - 290px) / 2);
-	}
+	.asol__tab:first-child { margin-left: 0; }
+	.asol__tab:last-child { margin-right: 0; }
 
 	.asol__tab .asol__tab-spotlight {
 		top: 40%;
