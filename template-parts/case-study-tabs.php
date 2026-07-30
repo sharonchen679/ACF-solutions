@@ -106,7 +106,7 @@ $tabs = array( 'Zapier', 'Intuit', 'Socure', 'Tipalti', 'Redis' );
 						<div class="asol__data">
 							<div class="asol__metrics">
 								<div class="asol__feature-cards">
-									<div class="asol__feature">
+									<div class="asol__feature asol__feature--solutions">
 										<div class="asol__feature-label-wrap">
 											<p class="asol__feature-label"><?php esc_html_e( 'Solutions used', 'acf-solutions' ); ?></p>
 											<span class="asol__feature-line" aria-hidden="true"></span>
@@ -123,7 +123,7 @@ $tabs = array( 'Zapier', 'Intuit', 'Socure', 'Tipalti', 'Redis' );
 										</ul>
 									</div>
 
-									<div class="asol__feature">
+									<div class="asol__feature asol__feature--crm">
 										<div class="asol__feature-label-wrap">
 											<p class="asol__feature-label"><?php esc_html_e( 'CRM used', 'acf-solutions' ); ?></p>
 											<span class="asol__feature-line" aria-hidden="true"></span>

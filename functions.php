@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ACF_SOLUTIONS_VERSION', '0.2.0' );
+define( 'ACF_SOLUTIONS_VERSION', '0.3.0' );
 
 /**
  * Theme supports.
