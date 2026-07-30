@@ -1,6 +1,6 @@
 /**
- * HP Case Study Tabs — desktop (1920) from Figma.
- * Mobile ≤640 overrides below. 1560 comes next.
+ * HP Case Study Tabs — Figma HP_Case study tabs
+ * Breakpoints: 1920 (base), ≤1560 laptop, ≤640 mobile
  */
 
 .asol {
@@ -14,14 +14,17 @@
 	--asol-white-50: rgba(255, 255, 255, 0.5);
 	--asol-border-tab: rgba(8, 18, 51, 0.5);
 	--asol-content: 1600px;
+	--asol-pad-x: clamp(24px, 8.333vw, 160px);
+	--asol-quote-size: 30px;
+	--asol-quote-lh: 42px;
+	--asol-video-w: 246px;
 
 	position: relative;
 	isolation: isolate;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: 80px 160px;
-	gap: 80px;
+	padding: 80px var(--asol-pad-x);
 	background: var(--asol-bg);
 	font-family: "DM Sans", system-ui, sans-serif;
 	color: var(--asol-white);
@@ -30,7 +33,7 @@
 
 .asol__glow {
 	position: absolute;
-	left: 415px;
+	left: max(0px, calc(50% - 800px + 255px));
 	bottom: 344px;
 	width: 432px;
 	height: 432px;
@@ -56,11 +59,11 @@
 .asol__headline {
 	display: flex;
 	flex-direction: row;
+	flex-wrap: wrap;
 	justify-content: center;
-	align-items: flex-start;
+	align-items: flex-end;
 	gap: 23px;
 	margin: 0;
-	width: 555px;
 	max-width: 100%;
 	font-style: normal;
 	color: var(--asol-white);
@@ -90,8 +93,9 @@
 .asol__headline-underline {
 	position: absolute;
 	left: 50%;
-	top: calc(100% - 8px);
+	bottom: -6px;
 	width: 235px;
+	max-width: 120%;
 	height: auto;
 	transform: translateX(-50%);
 	pointer-events: none;
@@ -101,7 +105,7 @@
 .asol__body {
 	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
+	align-items: stretch;
 	gap: 30px;
 	width: 100%;
 	max-width: var(--asol-content);
@@ -112,11 +116,10 @@
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: row;
-	justify-content: space-between;
-	align-items: flex-start;
-	gap: 0;
+	justify-content: stretch;
+	align-items: stretch;
 	width: 100%;
-	height: 87px;
+	min-height: 87px;
 	padding: 0;
 	border: 2px solid var(--asol-border-tab);
 	border-radius: 20px;
@@ -132,11 +135,10 @@
 	justify-content: center;
 	align-items: center;
 	flex: 1 1 0;
-	width: 320px;
-	max-width: 320px;
-	height: 87px;
+	min-width: 0;
+	min-height: 87px;
 	margin: 0;
-	padding: 0 16px;
+	padding: 0 12px;
 	border: none;
 	border-radius: 0;
 	background: var(--asol-teal-10);
@@ -149,8 +151,8 @@
 
 .asol__tab-logo {
 	display: block;
-	max-width: 70%;
-	font-size: 22px;
+	max-width: 85%;
+	font-size: clamp(14px, 1.15vw, 22px);
 	font-weight: 600;
 	letter-spacing: 0.02em;
 	text-transform: lowercase;
@@ -161,7 +163,6 @@
 }
 
 .asol__tab.is-active {
-	flex-grow: 1;
 	background: var(--asol-teal-15);
 	opacity: 1;
 }
@@ -176,6 +177,7 @@
 /* ——— Card ——— */
 .asol__panels {
 	width: 100%;
+	min-width: 0;
 }
 
 .asol__panel[hidden] {
@@ -187,27 +189,30 @@
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
-	align-items: flex-start;
-	gap: 20.72px;
+	align-items: stretch;
+	gap: clamp(16px, 1.3vw, 21px);
 	width: 100%;
-	padding: 60px;
+	padding: clamp(28px, 3.125vw, 60px);
 	background: var(--asol-teal-10);
 	backdrop-filter: blur(20px);
 	-webkit-backdrop-filter: blur(20px);
 	border-radius: 20px 20px 20px 80px;
 }
 
-/* ——— Quote column ——— */
+/*
+ * Figma desktop: quote ~759 (grow) + data ~721.
+ * Use matching flex factors so quote stays ~51% and is never crushed by a fixed data width.
+ */
 .asol__quote-col {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: flex-start;
-	flex: 1 1 auto;
+	flex: 759 1 0;
 	align-self: stretch;
 	min-width: 0;
 	max-width: 759px;
-	padding: 0 55px 0 0;
+	padding: 0 clamp(16px, 2.865vw, 55px) 0 0;
 	gap: 10px;
 }
 
@@ -217,13 +222,13 @@
 	align-items: flex-start;
 	gap: 20px;
 	width: 100%;
-	max-width: 704px;
 }
 
 .asol__quote-mark {
 	display: block;
-	width: 94.17px;
+	width: clamp(64px, 4.9vw, 94px);
 	height: auto;
+	flex-shrink: 0;
 }
 
 .asol__quote {
@@ -231,31 +236,37 @@
 	padding: 0;
 	border: none;
 	width: 100%;
-	max-width: 704px;
 	font-weight: 400;
-	font-size: 30px;
-	line-height: 42px;
+	font-size: var(--asol-quote-size);
+	line-height: var(--asol-quote-lh);
 	color: var(--asol-white);
 	font-style: normal;
+	overflow-wrap: break-word;
+	word-break: normal;
+	hyphens: none;
 }
 
 .asol__author {
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 20px;
+	gap: clamp(12px, 1.05vw, 20px);
 	width: 100%;
 	max-width: 485px;
 	margin-top: auto;
+	min-width: 0;
 }
 
 .asol__author-logo {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 195px;
+	flex: 0 1 195px;
+	width: auto;
+	max-width: 195px;
+	min-width: 96px;
 	height: 56px;
-	font-size: 28px;
+	font-size: clamp(18px, 1.45vw, 28px);
 	font-weight: 700;
 	letter-spacing: 0.04em;
 	text-transform: lowercase;
@@ -267,7 +278,9 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 12px;
-	width: 270px;
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
 }
 
 .asol__author-name {
@@ -287,7 +300,7 @@
 	color: var(--asol-white);
 }
 
-/* Mobile CTA — hidden on desktop */
+/* Mobile CTA — hidden on desktop / laptop */
 .asol__cta {
 	display: none;
 }
@@ -296,12 +309,13 @@
 .asol__data {
 	display: flex;
 	flex-direction: row;
-	align-items: center;
-	gap: 20px;
-	flex: 0 0 auto;
+	align-items: stretch;
+	gap: clamp(12px, 1.05vw, 20px);
+	flex: 721 1 0;
 	align-self: stretch;
-	width: 721px;
-	max-width: 100%;
+	width: auto;
+	max-width: 721px;
+	min-width: 0;
 }
 
 .asol__metrics {
@@ -309,8 +323,11 @@
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: flex-start;
-	gap: 56px;
-	width: 457px;
+	gap: clamp(28px, 2.9vw, 56px);
+	flex: 1 1 auto;
+	width: auto;
+	max-width: 457px;
+	min-width: 0;
 	align-self: stretch;
 }
 
@@ -318,7 +335,7 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	gap: 28px;
+	gap: clamp(16px, 1.45vw, 28px);
 	width: 100%;
 }
 
@@ -327,9 +344,9 @@
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: center;
-	gap: 50px;
+	gap: clamp(16px, 2.6vw, 50px);
 	width: 100%;
-	padding: 20px 40px;
+	padding: clamp(14px, 1.05vw, 20px) clamp(16px, 2.1vw, 40px);
 	background: var(--asol-teal-10);
 	border-radius: 10px;
 }
@@ -340,6 +357,7 @@
 	justify-content: center;
 	align-items: flex-start;
 	gap: 7px;
+	flex-shrink: 0;
 }
 
 .asol__feature-label {
@@ -348,6 +366,7 @@
 	font-size: 16px;
 	line-height: 22px;
 	color: var(--asol-white);
+	white-space: nowrap;
 }
 
 .asol__feature-line {
@@ -362,10 +381,12 @@
 	flex-direction: row;
 	justify-content: flex-end;
 	align-items: flex-start;
+	flex-wrap: wrap;
 	gap: 7px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
+	min-width: 0;
 }
 
 .asol__icon-item {
@@ -373,7 +394,7 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 13px;
-	min-width: 63px;
+	min-width: 54px;
 }
 
 .asol__icon-item img {
@@ -398,13 +419,12 @@
 	color: var(--asol-white-50);
 }
 
-/* Desktop stats row */
 .asol__stats {
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: flex-start;
-	gap: 56px;
+	gap: clamp(16px, 2.9vw, 56px);
 	width: 100%;
 }
 
@@ -413,17 +433,20 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 21px;
-	width: 134px;
-	padding: 0 0 0 22px;
+	gap: clamp(12px, 1.1vw, 21px);
+	flex: 1 1 0;
+	width: auto;
+	min-width: 0;
+	max-width: 134px;
+	padding: 0 0 0 clamp(12px, 1.15vw, 22px);
 	border-left: 1px solid var(--asol-white-50);
 }
 
 .asol__stat-value {
 	margin: 0;
 	font-weight: 600;
-	font-size: 30px;
-	line-height: 34px;
+	font-size: clamp(22px, 1.56vw, 30px);
+	line-height: 1.13;
 	color: var(--asol-teal);
 }
 
@@ -435,22 +458,25 @@
 	color: var(--asol-white);
 }
 
-/* Mobile tiles — reserved, hidden on desktop */
+/* Mobile tiles — hidden on desktop / laptop */
 .asol__tiles {
 	display: none;
 }
 
 /* ——— Video ——— */
 .asol__video {
-	flex: 0 0 246px;
-	width: 246px;
+	flex: 0 0 var(--asol-video-w);
+	width: var(--asol-video-w);
+	max-width: 100%;
+	min-width: var(--asol-video-w);
 	align-self: stretch;
 }
 
 .asol__video-media {
 	position: relative;
-	width: 246px;
-	height: 401.57px;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 246 / 401.57;
 	border-radius: 11.2676px;
 	overflow: hidden;
 }
@@ -504,12 +530,106 @@
 	height: 56px;
 }
 
+/* ——— Laptop ≤1560 ——— */
+@media (max-width: 1560px) {
+	.asol {
+		--asol-content: 1240px;
+		--asol-pad-x: clamp(24px, 4vw, 48px);
+		--asol-quote-size: 24px;
+		--asol-quote-lh: 34px;
+		--asol-video-w: 200px;
+		padding-top: 60px;
+		padding-bottom: 60px;
+	}
+
+	.asol__glow {
+		left: 8%;
+		bottom: 28%;
+		width: 360px;
+		height: 360px;
+	}
+
+	.asol__inner {
+		gap: 48px;
+	}
+
+	.asol__headline {
+		gap: 16px;
+	}
+
+	.asol__headline-light,
+	.asol__headline-bold {
+		font-size: 40px;
+		line-height: 48px;
+	}
+
+	.asol__headline-underline {
+		width: 190px;
+		bottom: -4px;
+	}
+
+	.asol__body {
+		gap: 24px;
+	}
+
+	.asol__tabs,
+	.asol__tab {
+		min-height: 76px;
+	}
+
+	.asol__card {
+		border-radius: 20px 20px 20px 64px;
+	}
+
+	.asol__quote-col {
+		max-width: none;
+		flex: 1.15 1 0;
+	}
+
+	.asol__data {
+		max-width: none;
+		flex: 1 1 0;
+	}
+
+	.asol__metrics {
+		max-width: none;
+		gap: 36px;
+	}
+
+	.asol__author-name {
+		font-size: 22px;
+		line-height: 26px;
+	}
+
+	.asol__author-title {
+		font-size: 16px;
+		line-height: 22px;
+	}
+
+	.asol__feature-label {
+		font-size: 15px;
+	}
+
+	.asol__stat {
+		max-width: none;
+	}
+
+	.asol__video-media {
+		aspect-ratio: 200 / 357;
+		border-radius: 10px;
+	}
+}
+
 /* ——— Mobile ≤640 (Figma HP_Case study tabs_Mobile) ——— */
 @media (max-width: 640px) {
 	.asol {
 		--asol-bg: #09143a;
+		--asol-content: 360px;
+		--asol-pad-x: 0;
+		--asol-quote-size: 18px;
+		--asol-quote-lh: 22px;
+		--asol-video-w: 290px;
 		padding: 40px 0;
-		gap: 40px;
 		overflow: visible;
 	}
 
@@ -560,12 +680,12 @@
 		align-items: center;
 	}
 
-	/* Tab slider */
 	.asol__tabs {
 		justify-content: flex-start;
 		align-items: center;
 		width: 100%;
 		max-width: 360px;
+		min-height: 87px;
 		height: 87px;
 		padding: 0 20px;
 		gap: 10px;
@@ -590,12 +710,17 @@
 		flex: 0 0 290px;
 		width: 290px;
 		max-width: 290px;
+		min-height: 87px;
 		height: 87px;
 		padding: 0 24px;
 		background: transparent;
 		opacity: 0.6;
 		scroll-snap-align: center;
 		scroll-snap-stop: always;
+	}
+
+	.asol__tab-logo {
+		font-size: 22px;
 	}
 
 	.asol__tab.is-active {
@@ -610,7 +735,6 @@
 		}
 	}
 
-	/* Stack: quote card → video → solutions → tiles */
 	.asol__panels {
 		width: 100%;
 		max-width: 290px;
@@ -641,7 +765,6 @@
 
 	.asol__quote-top {
 		align-items: center;
-		max-width: none;
 		gap: 10px;
 	}
 
@@ -653,10 +776,9 @@
 	.asol__quote {
 		max-width: 270px;
 		margin: 0 auto;
-		font-size: 18px;
-		line-height: 22px;
 		letter-spacing: 0.03em;
 		text-align: center;
+		overflow-wrap: break-word;
 	}
 
 	.asol__author {
@@ -715,6 +837,7 @@
 
 	.asol__data {
 		order: 2;
+		flex: 0 0 auto;
 		flex-direction: column;
 		align-items: center;
 		gap: 10px;
@@ -730,8 +853,6 @@
 	}
 
 	.asol__video-media {
-		width: 100%;
-		height: auto;
 		aspect-ratio: 290 / 519;
 		border-radius: 13.2829px;
 	}
@@ -740,10 +861,10 @@
 		order: 2;
 		flex: 0 0 auto;
 		width: 100%;
+		max-width: none;
 		gap: 10px;
 	}
 
-	/* Desktop CRM row + inline stats → hide; use tiles instead */
 	.asol__feature--crm,
 	.asol__stats {
 		display: none;
@@ -770,6 +891,7 @@
 	.asol__feature--solutions .asol__feature-label {
 		font-size: 14px;
 		line-height: 20px;
+		white-space: normal;
 	}
 
 	.asol__feature--solutions .asol__feature-line {
