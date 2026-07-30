@@ -1,0 +1,46 @@
+/**
+ * ACF admin only — logos next to choice labels.
+ * Front-end UI is unaffected.
+ */
+
+.asol-acf-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	vertical-align: middle;
+}
+
+.asol-acf-choice__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	flex: 0 0 28px;
+	overflow: hidden;
+}
+
+.asol-acf-choice__icon--dark {
+	background: #000;
+	border-radius: 4px;
+}
+
+.asol-acf-choice__icon img {
+	max-width: 20px;
+	max-height: 20px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	display: block;
+}
+
+.asol-acf-choice__label {
+	line-height: 1.2;
+}
+
+.acf-field[data-name="solution_keys"] .acf-checkbox-list li label,
+.acf-field[data-name="crm_key"] .acf-radio-list li label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}

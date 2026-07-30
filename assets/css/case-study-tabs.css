@@ -190,6 +190,14 @@
 	transition: opacity 0.3s ease;
 }
 
+img.asol__tab-logo {
+	width: auto;
+	height: auto;
+	max-width: 126px;
+	max-height: 52px;
+	object-fit: contain;
+}
+
 .asol__tab-line {
 	position: absolute;
 	left: 0;
@@ -564,6 +572,9 @@
 .asol__video-poster {
 	position: absolute;
 	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 	background:
 		linear-gradient(180deg, rgba(7, 16, 47, 0.15) 0%, rgba(7, 16, 47, 0.55) 100%),
 		linear-gradient(135deg, #1a3a5c 0%, #0d2744 50%, #123048 100%);
@@ -810,10 +821,10 @@
 		flex: 0 0 290px;
 		width: 290px;
 		max-width: 290px;
-		min-height: 87px;
-		height: 87px;
+		min-height: 72px;
+		height: 72px;
 		margin-right: 8px;
-		padding: 0 24px;
+		padding: 0 16px;
 		background: rgba(103, 242, 215, 0.1);
 		opacity: 0.6;
 		scroll-snap-align: center;
@@ -834,9 +845,7 @@
 		width: 130%;
 	}
 
-	.asol__tab-logo {
-		font-size: 22px;
-	}
+	.asol__tab-logo { font-size: 20px; }
 
 	.asol__tab.is-active {
 		z-index: 8;
@@ -971,7 +980,7 @@
 		flex: 0 0 auto;
 		flex-direction: column;
 		align-items: center;
-		gap: 10px;
+		gap: 20px;
 		width: 100%;
 		max-width: 290px;
 		min-width: 0;
@@ -983,10 +992,12 @@
 		width: 100%;
 		max-width: 290px;
 		min-width: 0;
+		position: relative;
+		z-index: 2;
 	}
 
 	.asol__video-media {
-		aspect-ratio: 290 / 178;
+		aspect-ratio: 290 / 519;
 		border-radius: 10px;
 	}
 
@@ -1007,6 +1018,8 @@
 		max-width: 290px;
 		min-width: 0;
 		gap: 10px;
+		position: relative;
+		z-index: 1;
 		overflow: visible;
 	}
 

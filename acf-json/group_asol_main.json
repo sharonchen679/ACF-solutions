@@ -1,0 +1,270 @@
+{
+    "key": "group_asol_main",
+    "title": "ACF Solutions - Case Study Tabs",
+    "fields": [
+        {
+            "key": "field_asol_tabs",
+            "label": "Tabs",
+            "name": "tabs",
+            "type": "repeater",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 1,
+            "max": 0,
+            "collapsed": "field_asol_tab_label",
+            "button_label": "Add Tab",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_asol_tab_label",
+                    "label": "Tab label",
+                    "name": "tab_label",
+                    "type": "text",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_tab_logo",
+                    "label": "Tab logo",
+                    "name": "tab_logo",
+                    "type": "image",
+                    "required": 1,
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_quote_text",
+                    "label": "Quote text",
+                    "name": "quote_text",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 4,
+                    "new_lines": "br",
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_author_name",
+                    "label": "Author name",
+                    "name": "author_name",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_author_title",
+                    "label": "Author title",
+                    "name": "author_title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_solution_keys",
+                    "label": "Solutions used",
+                    "name": "solution_keys",
+                    "type": "checkbox",
+                    "choices": {
+                        "cpq": "CPQ",
+                        "clm": "CLM",
+                        "dealroom": "DealRoom",
+                        "subscription_management": "Subscription Management"
+                    },
+                    "allow_custom": 0,
+                    "save_custom": 0,
+                    "layout": "vertical",
+                    "toggle": 0,
+                    "return_format": "value"
+                },
+                {
+                    "key": "field_asol_crm_key",
+                    "label": "CRM used",
+                    "name": "crm_key",
+                    "type": "radio",
+                    "choices": {
+                        "salesforce": "Salesforce",
+                        "hubspot": "HubSpot",
+                        "microsoft_dynamics": "Microsoft Dynamics",
+                        "custom": "Custom (upload new logo + title)"
+                    },
+                    "default_value": "salesforce",
+                    "return_format": "value",
+                    "layout": "vertical"
+                },
+                {
+                    "key": "field_asol_crm_custom_logo",
+                    "label": "Custom CRM logo",
+                    "name": "crm_custom_logo",
+                    "type": "image",
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_asol_crm_key",
+                                "operator": "==",
+                                "value": "custom"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_crm_custom_title",
+                    "label": "Custom CRM title",
+                    "name": "crm_custom_title",
+                    "type": "text",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_asol_crm_key",
+                                "operator": "==",
+                                "value": "custom"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_stats",
+                    "label": "Stats",
+                    "name": "stats",
+                    "type": "repeater",
+                    "max": 3,
+                    "layout": "table",
+                    "button_label": "Add stat",
+                    "sub_fields": [
+                        {
+                            "key": "field_asol_stat_value",
+                            "label": "Value",
+                            "name": "value",
+                            "type": "text"
+                        },
+                        {
+                            "key": "field_asol_stat_title",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_asol_video_url",
+                    "label": "Video URL",
+                    "name": "video_url",
+                    "type": "url",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_video_poster",
+                    "label": "Video poster",
+                    "name": "video_poster",
+                    "type": "image",
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_video_badge",
+                    "label": "Video badge",
+                    "name": "video_badge",
+                    "type": "text",
+                    "instructions": "Top label on the video card (e.g. dealhub + intuit).",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_video_name",
+                    "label": "Video name",
+                    "name": "video_name",
+                    "type": "text",
+                    "instructions": "Bottom label on the video card (e.g. Colin Tanner).",
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_asol_case_study_url",
+                    "label": "Case study URL",
+                    "name": "case_study_url",
+                    "type": "url",
+                    "instructions": "Destination for the mobile-only \u201cCase Study\u201d button (hidden on desktop).",
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/acf-solutions-case-study-tabs"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1785450000
+}
